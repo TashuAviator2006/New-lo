@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aviator Signal Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body{
+    background:#0b1020;
+    font-family: Arial, sans-serif;
+    color:#fff;
+    padding:20px;
+  }
+  .card{
+    background:#121a33;
+    border-radius:12px;
+    padding:20px;
+    max-width:400px;
+    margin:auto;
+    box-shadow:0 0 20px rgba(0,255,255,0.15);
+  }
+  h2{text-align:center;color:#00f7ff;}
+  input,button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:8px;
+    border:none;
+    font-size:16px;
+  }
+  input{background:#0b132b;color:#fff;}
+  button{
+    background:#00f7ff;
+    font-weight:bold;
+    cursor:pointer;
+  }
+  .result{
+    margin-top:20px;
+    background:#0b132b;
+    padding:15px;
+    border-radius:10px;
+    line-height:1.6;
+  }
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h2>High Odd Signal</h2>
+
+  <input type="number" id="round" placeholder="Enter Round Number">
+  <input type="number" id="odd" placeholder="Enter High Odd">
+
+  <button onclick="makeSignal()">Generate Signal</button>
+
+  <div class="result" id="output"></div>
+</div>
+
+<script>
+function makeSignal(){
+  let round = parseInt(document.getElementById("round").value);
+  let odd   = parseFloat(document.getElementById("odd").value);
+
+  if(!round || !odd){
+    alert("Enter valid round & odd");
+    return;
+  }
+
+  let doubleOdd = odd * 2;
+  let baseRound = round + doubleOdd;
+
+  let from = baseRound - 8;
+  let to   = baseRound + 2;
+
+  let minOdd = Math.round(odd / 2);
+  let maxOdd = Math.round(odd * 3);
+
+  document.getElementById("output").innerHTML = `
+    🔔 <b>Signal Generated</b><br><br>
+    🎯 <b>Round Range:</b><br>
+    ${from} - ${to}<br><br>
+    ✈️ <b>Possible Fly Odd:</b><br>
+    ${minOdd}x – ${maxOdd}x
+  `;
+}
+</script>
+</body>
+</html>
